@@ -1,10 +1,18 @@
-export function Logo({ inverted = false }: { inverted?: boolean }) {
+import { cn } from "@/lib/utils";
+
+export function Logo({ inverted = false, className }: { inverted?: boolean; className?: string }) {
   return (
-    <span className="flex items-center">
+    <span className="inline-flex items-center">
       <img
-        src="/logo.jpeg"
+        src="/logo.png"
         alt="BitForge Innovations"
-        className="h-9 w-auto object-contain"
+        width={593}
+        height={443}
+        className={cn(
+          "h-10 w-auto object-contain transition-opacity duration-200",
+          inverted && "brightness-0 invert",
+          className,
+        )}
       />
     </span>
   );

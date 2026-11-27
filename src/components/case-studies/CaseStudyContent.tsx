@@ -4,13 +4,7 @@ type CaseStudyContentProps = {
   study: CaseStudy;
 };
 
-function ContentSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
+function ContentSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-border pt-8">
       <h2 className="font-display text-xl font-semibold">{title}</h2>
@@ -34,11 +28,12 @@ function BulletList({ items }: { items: string[] }) {
 export function CaseStudyContent({ study }: CaseStudyContentProps) {
   return (
     <article className="mx-auto max-w-3xl space-y-10">
-      <header>
+      <header className="fade-up">
         <p className="eyebrow">{study.tag}</p>
         <h1 className="mt-3 font-display text-3xl font-semibold leading-tight md:text-4xl">
           {study.title}
         </h1>
+        <p className="mt-3 font-mono text-xs font-medium text-primary">{study.metric}</p>
       </header>
 
       <ContentSection title="Overview">
@@ -69,10 +64,12 @@ export function CaseStudyContent({ study }: CaseStudyContentProps) {
       </ContentSection>
 
       {study.image ? (
-        <figure className="overflow-hidden rounded-lg border border-border">
+        <figure className="overflow-hidden rounded-lg border border-border bg-surface">
           <img
             src={study.image}
             alt={study.imageAlt ?? study.title}
+            width={study.imageWidth ?? 960}
+            height={study.imageHeight ?? 440}
             className="h-auto w-full"
             loading="lazy"
           />

@@ -1,26 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { PageHeader, Section, SectionHead, FinalCta } from "@/components/site/Section";
-
-export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — Web, App, SEO, PPC, Marketing & Business Systems | BitForge" },
-      {
-        name: "description",
-        content:
-          "Web and app development, backend engineering, SEO, PPC advertising, social media marketing, content marketing, email marketing, branding, reputation management, affiliate marketing, CRO, IoT support, plus CRM, order management, POS and apartment management systems.",
-      },
-      { property: "og:title", content: "Services — BitForge Innovations" },
-      {
-        property: "og:description",
-        content:
-          "Full-service software development and digital marketing. Web, apps, backends, SEO, PPC, social media, content, email, branding, and four business systems.",
-      },
-    ],
-  }),
-  component: Services,
-});
+import { Reveal } from "@/components/site/Reveal";
+import { SystemPreview } from "@/components/site/SystemPreview";
+import { SITE_NAME, SITE_URL, canonicalUrl } from "@/lib/site";
 
 type Item = {
   id: string;
@@ -30,13 +13,13 @@ type Item = {
   features: string[];
 };
 
-const services: Item[] = [
+const engineeringServices: Item[] = [
   {
     id: "web",
     name: "Web Development",
     what: "Company websites, customer portals and internal dashboards built with React and a typed backend, hosted on infrastructure you control.",
     problem:
-      "Most businesses come to us with a site nobody can update, a page that takes six seconds to load on mobile data, or a portal that was built by a freelancer who has since disappeared. We rebuild it so your own team can edit content and your developers can read the code.",
+      "Most businesses come to us with a site nobody can update, a page that takes six seconds to load on mobile data, or a portal built by a freelancer who has since disappeared. We rebuild it so your team can edit content and your developers can maintain the code.",
     features: [
       "Responsive down to 360px, tested on real devices",
       "Content editing without touching code",
@@ -71,13 +54,29 @@ const services: Item[] = [
     ],
   },
   {
+    id: "technical-support",
+    name: "Technical Support",
+    what: "Ongoing troubleshooting, maintenance and technical assistance for your software, infrastructure and digital products.",
+    problem:
+      "After launch, servers need updates, dependencies change and users run into edge cases. Without dedicated support, small issues snowball into downtime and lost revenue.",
+    features: [
+      "Bug fixes, patches and software maintenance",
+      "Server monitoring and infrastructure upkeep",
+      "Dependency updates and security patches",
+      "Dedicated support channel with response SLAs",
+    ],
+  },
+];
+
+const marketingServices: Item[] = [
+  {
     id: "seo",
     name: "Search Engine Optimization (SEO)",
     what: "Technical SEO, site structure and content planning for businesses that want to be found for what they actually sell.",
     problem:
       "Ranking problems are usually structural: duplicate pages, missing metadata, slow rendering, or a site that never mentions the terms customers search. We fix the foundation before writing a single blog post.",
     features: [
-      "Technical audit with a prioritised fix list",
+      "Technical audit with a prioritized fix list",
       "Page titles, metadata and schema markup",
       "Keyword mapping to real service pages",
       "Monthly reporting on positions and clicks, not vanity scores",
@@ -88,7 +87,7 @@ const services: Item[] = [
     name: "Pay-Per-Click Advertising (PPC)",
     what: "Google Ads, Meta Ads and other paid campaigns managed for measurable ROI — not impressions, but actual leads and sales.",
     problem:
-      "Many businesses run paid ads but can't tell which campaigns bring real customers. We set up proper conversion tracking, build dedicated landing pages, and optimise spend based on cost per qualified lead.",
+      "Many businesses run paid ads but can't tell which campaigns bring real customers. We set up proper conversion tracking, build dedicated landing pages, and optimize spend based on cost per qualified lead.",
     features: [
       "Google Ads and Meta Ads campaign setup and management",
       "Conversion tracking and attribution setup",
@@ -101,12 +100,12 @@ const services: Item[] = [
     name: "Social Media Marketing",
     what: "Strategy, content creation and community management across Facebook, Instagram, LinkedIn and other platforms your audience uses.",
     problem:
-      "Posting without a strategy is noise. We create a content calendar aligned with your business goals, manage engagement, and report on what's actually driving reach and conversions.",
+      "Posting without a strategy is noise. We create a content calendar aligned with your business goals, manage engagement, and report on what is actually driving reach and conversions.",
     features: [
       "Platform strategy and content calendar",
       "Post creation, scheduling and publishing",
       "Community management and engagement",
-      "Performance reporting and optimisation",
+      "Performance reporting and optimization",
     ],
   },
   {
@@ -117,7 +116,7 @@ const services: Item[] = [
       "Companies know they need content but end up with a blog that hasn't been updated in months and doesn't rank for anything useful. We plan content around the searches your customers actually make.",
     features: [
       "Content strategy aligned with business goals",
-      "SEO-optimised blog posts and articles",
+      "SEO-optimized blog posts and articles",
       "Content calendar with consistent publishing",
       "Performance tracking and content iteration",
     ],
@@ -131,7 +130,7 @@ const services: Item[] = [
     features: [
       "Campaign design and copywriting",
       "Automated sequences and drip campaigns",
-      "List segmentation and personalisation",
+      "List segmentation and personalization",
       "A/B testing and performance analytics",
     ],
   },
@@ -166,7 +165,7 @@ const services: Item[] = [
     name: "Affiliate Marketing",
     what: "Partner programs, referral systems and affiliate networks that let others sell for you — expanding your reach without expanding your payroll.",
     problem:
-      "Building a sales team is expensive and slow. An affiliate or referral program turns your existing customers and partners into a sales channel, but only if the tracking, payouts and incentives are set up properly.",
+      "Building a sales team is expensive and slow. An affiliate or referral program turns your existing customers and partners into a sales channel, once tracking, payouts and incentives are set up properly.",
     features: [
       "Affiliate program strategy and setup",
       "Tracking and attribution systems",
@@ -177,32 +176,21 @@ const services: Item[] = [
   {
     id: "cro",
     name: "Conversion Rate Optimization (CRO)",
-    what: "Data-driven analysis and testing to increase the percentage of website visitors who take the action you want — whether that's a purchase, a form fill, or a phone call.",
+    what: "Data-driven analysis and testing to increase the percentage of website visitors who take the action you want — a purchase, a form fill, or a call.",
     problem:
       "You're spending money driving traffic but your website isn't converting. We identify where visitors drop off, test improvements, and measure the impact on your bottom line.",
     features: [
       "Funnel analysis and drop-off identification",
       "A/B testing and multivariate experiments",
-      "Heatmaps, session recordings and user behaviour analysis",
-      "Landing page optimisation",
-    ],
-  },
-  {
-    id: "technical-support",
-    name: "Technical Support",
-    what: "Ongoing troubleshooting, maintenance and technical assistance for your software, infrastructure and digital products.",
-    problem:
-      "After launch, things break, servers need updates, dependencies change and users run into issues. Without dedicated support, small problems snowball into downtime and lost revenue.",
-    features: [
-      "Bug fixes, patches and software maintenance",
-      "Server monitoring and infrastructure upkeep",
-      "Dependency updates and security patches",
-      "Dedicated support channel with response SLAs",
+      "Heatmaps, session recordings and user behavior analysis",
+      "Landing page optimization",
     ],
   },
 ];
 
-const systems: Item[] = [
+type SystemItem = Omit<Item, "id"> & { id: "crm" | "orders" | "pos" | "apartments" };
+
+const systems: SystemItem[] = [
   {
     id: "crm",
     name: "CRM Systems",
@@ -226,7 +214,7 @@ const systems: Item[] = [
       "Unified order intake across channels",
       "Live stock levels with reserve-on-order",
       "Courier booking and delivery status sync",
-      "Returns, exchanges and partial fulfilment",
+      "Returns, exchanges and partial fulfillment",
     ],
   },
   {
@@ -257,6 +245,53 @@ const systems: Item[] = [
   },
 ];
 
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Custom Software Development & Digital Marketing",
+  provider: {
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+  areaServed: ["PK", "AE", "GB"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "BitForge Services & Business Systems",
+    itemListElement: [...engineeringServices, ...marketingServices, ...systems].map((item) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: item.name,
+        description: item.what,
+      },
+    })),
+  },
+};
+
+export const Route = createFileRoute("/services")({
+  head: () => ({
+    meta: [
+      { title: "Services — Software, Business Systems & Marketing | BitForge Innovations" },
+      {
+        name: "description",
+        content:
+          "Custom web, mobile, backend, CRM, POS, order and apartment systems—plus SEO, PPC, social media, email and CRO.",
+      },
+      { property: "og:title", content: "Services — BitForge Innovations" },
+      { property: "og:url", content: canonicalUrl("/services") },
+      {
+        property: "og:description",
+        content:
+          "Software engineering, custom business systems, and full-funnel digital marketing built for measurable outcomes.",
+      },
+    ],
+    links: [{ rel: "canonical", href: canonicalUrl("/services") }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(serviceSchema) }],
+  }),
+  component: Services,
+});
+
 function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="mt-5 space-y-2.5">
@@ -276,26 +311,31 @@ function Services() {
       <PageHeader
         eyebrow="Services"
         title="Everything we build and market"
-        lead="Software development, digital marketing, and business systems. Every engagement starts with a written scope, so you know what you're getting before anyone writes code or runs a campaign."
+        lead="Software engineering, custom business systems, and digital marketing. Every engagement starts with a written scope, so you know what you're getting before anyone writes code or runs a campaign."
       />
 
+      {/* Group 1: Software & Systems Engineering (4 items -> balanced 2x2 grid) */}
       <Section>
         <SectionHead
-          eyebrow="Development & marketing"
-          title="Services"
+          eyebrow="Engineering"
+          title="Software & technical delivery"
+          lead="Web portals, mobile apps, APIs, and ongoing maintenance built on clean, transferable codebases."
         />
-        <div className="mt-10 grid gap-x-14 gap-y-14 md:grid-cols-2">
-          {services.map((s) => (
-            <article key={s.id} id={s.id} className="scroll-mt-24">
-              <h2 className="rule-accent font-display text-xl font-semibold">{s.name}</h2>
-              <p className="mt-3 leading-relaxed">{s.what}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.problem}</p>
-              <Bullets items={s.features} />
-            </article>
+        <div className="mt-10 grid gap-x-14 gap-y-12 md:grid-cols-2">
+          {engineeringServices.map((s, idx) => (
+            <Reveal key={s.id} delay={idx * 60}>
+              <article id={s.id} className="scroll-mt-24">
+                <h3 className="rule-accent font-display text-xl font-semibold">{s.name}</h3>
+                <p className="mt-3 leading-relaxed">{s.what}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.problem}</p>
+                <Bullets items={s.features} />
+              </article>
+            </Reveal>
           ))}
         </div>
       </Section>
 
+      {/* Group 2: Flagship Business Systems */}
       <Section className="bg-surface">
         <SectionHead
           eyebrow="Business systems"
@@ -305,31 +345,46 @@ function Services() {
 
         <div className="mt-12 space-y-16">
           {systems.map((s, i) => (
-            <article
-              key={s.id}
-              id={s.id}
-              className="grid scroll-mt-24 gap-10 border-t border-border pt-12 lg:grid-cols-2 lg:items-start"
-            >
-              <div className={i % 2 === 1 ? "lg:order-2" : ""}>
-                <h3 className="font-display text-xl font-semibold">{s.name}</h3>
-                <p className="mt-3 leading-relaxed">{s.what}</p>
+            <Reveal key={s.id} delay={i * 50}>
+              <article
+                id={s.id}
+                className="grid scroll-mt-24 gap-10 border-t border-border pt-12 lg:grid-cols-2 lg:items-start"
+              >
+                <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                  <h3 className="font-display text-xl font-semibold">{s.name}</h3>
+                  <p className="mt-3 leading-relaxed">{s.what}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.problem}</p>
+                  <Bullets items={s.features} />
+                </div>
+                <div className={i % 2 === 1 ? "lg:order-1" : ""}>
+                  <SystemPreview id={s.id} />
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* Group 3: Digital Marketing & Growth (9 items -> balanced 3x3 grid) */}
+      <Section>
+        <SectionHead
+          eyebrow="Digital marketing & growth"
+          title="Acquisition, retention & brand"
+          lead="Growth campaigns wired directly to conversion tracking and your CRM—so you know which channel drives revenue."
+        />
+        <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {marketingServices.map((s, idx) => (
+            <Reveal key={s.id} delay={(idx % 3) * 60}>
+              <article
+                id={s.id}
+                className="flex h-full scroll-mt-24 flex-col rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:border-primary/35 hover:shadow-card"
+              >
+                <h3 className="rule-accent font-display text-lg font-semibold">{s.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed">{s.what}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.problem}</p>
                 <Bullets items={s.features} />
-              </div>
-              <div className={`rounded-lg border border-border bg-card p-8 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
-                <div className="flex flex-col items-center justify-center py-8 text-center">
-                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-xl border border-border bg-surface">
-                    <span className="text-2xl font-bold text-primary">
-                      {s.name.charAt(0)}
-                    </span>
-                  </div>
-                  <h4 className="mt-4 font-display text-lg font-semibold">{s.name}</h4>
-                  <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-                    Custom-built to match your workflow
-                  </p>
-                </div>
-              </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </Section>
