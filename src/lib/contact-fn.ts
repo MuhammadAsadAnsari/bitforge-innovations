@@ -29,6 +29,8 @@ export type ContactResult =
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const GAS_URL_RE = /^https:\/\/script\.google(?:usercontent)?\.com\/macros\//i;
+const DEFAULT_CONTACT_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbwWy5XYPrTTY1M_ceK7qR2dHarrbkitBrafZM0mEucDKZWkU4Ca2rmkg2NCr9K2nII4/exec";
 
 function readEnvValue(source: unknown, key: string): string | undefined {
   if (!source || typeof source !== "object") return undefined;
@@ -223,7 +225,7 @@ export const submitContactForm = createServerFn({ method: "POST" })
 
     const { name, email, topic, message } = validated.data;
     const resendKey = getServerEnv("RESEND_API_KEY");
-    const webhookUrl = getServerEnv("CONTACT_WEBHOOK_URL");
+    const webhookUrl = getServerEnv("CONTACT_WEBHOOK_URL") ?? DEFAULT_CONTACT_WEBHOOK_URL;
     const fromEmail = getServerEnv("CONTACT_FROM_EMAIL") ?? `Website <onboarding@resend.dev>`;
 
     if (resendKey) {
