@@ -1,6 +1,6 @@
 export const SITE_NAME = "BitForge Innovations";
 export const SITE_URL = "https://www.bitforgeinnovation.com";
-export const SITE_EMAIL = "mail@bitforgeinnovation.com";
+export const SITE_EMAIL = "support@bitforgeinnovation.com";
 export const SITE_PHONE = "+92 324 1839905";
 export const SITE_PHONE_HREF = "tel:+923241839905";
 export const SITE_ADDRESS = "Alfiza Glass Tower, Near Nipa Chowrangi,\nGulshan Block 10-A, Karachi";
